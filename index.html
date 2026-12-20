@@ -3,7 +3,17 @@
 
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      if (saved === "light" || saved === "dark") {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch (error) { /* storage can be blocked; keep the default dark theme */ }
+  </script>
+  <meta name="text-scale" content="scale" />
   <title>WebNav Hub - 您的网站导航中心</title>
   <meta name="description" content="WebNav Hub 是一个综合性的网站导航页面，提供 AI 搜索、托管社交、实用工具、科技资讯、云存储和电子邮箱等常用网站的快速访问入口。" />
   <meta name="keywords" content="网站导航, AI搜索, 托管社交, 实用工具, 科技资讯, 云存储, 电子邮箱, WebNav Hub" />
@@ -41,1032 +51,884 @@
 </head>
 
 <body>
-  <header>
-    <h1>WebNav Hub</h1>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="./">WebNav Hub</a>
+      <nav class="site-nav" aria-label="分类导航">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+          <span>分类</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#ai-search">Ai搜索</a></li>
+          <li><a href="#social">托管社交</a></li>
+          <li><a href="#tools">实用工具</a></li>
+          <li><a href="#tech-news">科技资讯</a></li>
+          <li><a href="#cloud-storage">云存储</a></li>
+          <li><a href="#email">电子邮箱</a></li>
+        </ul>
+      </nav>
+      <button class="theme-toggle" type="button">
+        <span class="theme-option theme-to-light">
+          <i class="fa-solid fa-sun" aria-hidden="true"></i>
+          <span class="visually-hidden">切换到浅色主题</span>
+        </span>
+        <span class="theme-option theme-to-dark">
+          <i class="fa-solid fa-moon" aria-hidden="true"></i>
+          <span class="visually-hidden">切换到深色主题</span>
+        </span>
+      </button>
+    </div>
   </header>
-  <nav>
-    <ul>
-      <li><a href="#ai-search">Ai搜索</a></li>
-      <li><a href="#social">托管社交</a></li>
-      <li><a href="#tools">实用工具</a></li>
-      <li><a href="#tech-news">科技资讯</a></li>
-      <li><a href="#cloud-storage">云存储</a></li>
-      <li><a href="#email">电子邮箱</a></li>
-    </ul>
-  </nav>
-  <main>
-    <h2 class="category-title" id="ai-search">Ai搜索</h2>
-    <section class="link-grid">
-      <div class="link-card">
-        <a href="https://chatglm.cn/" target="_blank"></a>
-        <i class="fa-solid fa-comment-dots"></i>
-        <h3>智谱清言</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://mimo.xiaomi.com/" target="_blank"></a>
-        <i class="fa-solid fa-mobile-retro"></i>
-        <h3>mimo小米AI</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://openrouter.ai/" target="_blank"></a>
-        <i class="fa-brands fa-openid"></i>
-        <h3>openrouter</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.qianwen.com/" target="_blank"></a>
-        <i class="fa-solid fa-magnifying-glass"></i>
-        <h3>千问国内版</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://chatgpt.com/" target="_blank"></a>
-        <i class="fa-brands fa-google"></i>
-        <h3>chatgpt</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.doubao.com/chat/" target="_blank"></a>
-        <i class="fa-solid fa-paw"></i>
-        <h3>豆包</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://space.coze.cn/" target="_blank"></a>
-        <i class="fa-solid fa-shuttle-space"></i>
-        <h3>扣子空间</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://chat.qwen.ai/" target="_blank"></a>
-        <i class="fa-brands fa-rocketchat"></i>
-        <h3>通义千问</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://kimi.moonshot.cn/" target="_blank"></a>
-        <i class="fa-regular fa-moon"></i>
-        <h3>kimi</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://yiyan.baidu.com/" target="_blank"></a>
-        <i class="fa-solid fa-dumpster-fire"></i>
-        <h3>文心一言</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://hunyuan.tencent.com/" target="_blank"></a>
-        <i class="fa-solid fa-robot"></i>
-        <h3>腾讯混元</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.minimax.io/" target="_blank"></a>
-        <i class="fa-solid fa-minimize"></i>
-        <h3>minimax</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://chat.z.ai/" target="_blank"></a>
-        <i class="fa-solid fa-z"></i>
-        <h3>z.ai</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://aistudio.google.com/" target="_blank"></a>
-        <i class="fa-solid fa-robot"></i>
-        <h3>google AIstudio</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://gemini.google.com/" target="_blank"></a>
-        <i class="fa-brands fa-google-plus"></i>
-        <h3>gemini</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://labs.google/" target="_blank"></a>
-        <i class="fa-brands fa-google-plus"></i>
-        <h3>labs.google</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://jules.google.com/" target="_blank"></a>
-        <i class="fa-brands fa-google-plus"></i>
-        <h3>jules.google</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://stitch.withgoogle.com/" target="_blank"></a>
-        <i class="fa-brands fa-square-google-plus"></i>
-        <h3>stitch.withgoogle</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://copilot.microsoft.com/" target="_blank"></a>
-        <i class="fa-brands fa-windows"></i>
-        <h3>copilot</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://build.nvidia.com/" target="_blank"></a>
-        <i class="fa-solid fa-microchip"></i>
-        <h3>nvidia</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://yuanbao.tencent.com/" target="_blank"></a>
-        <i class="fa-solid fa-robot"></i>
-        <h3>腾讯元宝</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.firecrawl.dev/" target="_blank"></a>
-        <i class="fa-solid fa-robot"></i>
-        <h3>firecrawl</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://mistral.ai/" target="_blank"></a>
-        <i class="fa-solid fa-brain"></i>
-        <h3>mistral</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://groq.com/" target="_blank"></a>
-        <i class="fa-solid fa-group-arrows-rotate"></i>
-        <h3>groq</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.skills.sh/" target="_blank"></a>
-        <i class="fa-solid fa-key"></i>
-        <h3>skills</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://ollama.com/" target="_blank"></a>
-        <i class="fa-brands fa-rocketchat"></i>
-        <h3>ollama</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://zenmux.ai/" target="_blank"></a>
-        <i class="fa-solid fa-mask"></i>
-        <h3>zenmux</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://chutes.ai/" target="_blank"></a>
-        <i class="fa-solid fa-chalkboard"></i>
-        <h3>chutes.ai</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://huggingface.co/" target="_blank"></a>
-        <i class="fa-solid fa-face-rolling-eyes"></i>
-        <h3>huggingface</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://lmarena.ai/" target="_blank"></a>
-        <i class="fa-solid fa-robot"></i>
-        <h3>lmarena</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://is-agentic.com/" target="_blank"></a>
-        <i class="fa-solid fa-robot"></i>
-        <h3>is-agentic</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://freeinference.org/" target="_blank"></a>
-        <i class="fa-brands fa-codepen"></i>
-        <h3>freeinference</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://grok.com/" target="_blank"></a>
-        <i class="fa-brands fa-x-twitter"></i>
-        <h3>grok</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://instabox.sh/" target="_blank"></a>
-        <i class="fa-solid fa-box"></i>
-        <h3>instabox</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://agnes-ai.com/" target="_blank"></a>
-        <i class="fa-solid fa-code"></i>
-        <h3>agnes-ai</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://v0.dev/" target="_blank"></a>
-        <i class="fa-solid fa-v"></i>
-        <h3>v0</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://duck.ai/" target="_blank"></a>
-        <i class="fa-solid fa-dove"></i>
-        <h3>Duck.ai</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.deepseek.com/" target="_blank"></a>
-        <i class="fa-brands fa-rocketchat"></i>
-        <h3>deepseek</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://ying.baichuan-ai.com/" target="_blank"></a>
-        <i class="fa-brands fa-rocketchat"></i>
-        <h3>百小应医疗大模型</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.genspark.ai/" target="_blank"></a>
-        <i class="fa-brands fa-rocketchat"></i>
-        <h3>genspark.ai</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://firebase.google.com/" target="_blank"></a>
-        <i class="fa-solid fa-code-branch"></i>
-        <h3>firebase.google</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://flow.google.com/" target="_blank"></a>
-        <i class="fa-brands fa-google-plus"></i>
-        <h3>Google Flow</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.404s.design/" target="_blank"></a>
-        <i class="fa-solid fa-code"></i>
-        <h3>404s.design</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.streamlake.ai/" target="_blank"></a>
-        <i class="fa-solid fa-code"></i>
-        <h3>streamlake.ai</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://freebuff.com/" target="_blank"></a>
-        <i class="fa-solid fa-robot"></i>
-        <h3>freebuff</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://ampcode.com/" target="_blank"></a>
-        <i class="fa-solid fa-code"></i>
-        <h3>ampcode</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://deepai.org/" target="_blank"></a>
-        <i class="fa-solid fa-brain"></i>
-        <h3>DeepAI</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://siliconflow.cn/" target="_blank"></a>
-        <i class="fa-brands fa-confluence"></i>
-        <h3>硅基流动</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.modelscope.cn/" target="_blank"></a>
-        <i class="fa-solid fa-code-branch"></i>
-        <h3>魔塔社区</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://maas.xfyun.cn/" target="_blank"></a>
-        <i class="fa-solid fa-bolt"></i>
-        <h3>讯飞星辰MaaS</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://youmind.com/" target="_blank"></a>
-        <i class="fa-solid fa-camera"></i>
-        <h3>youmind</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.lovart.ai/zh/home" target="_blank"></a>
-        <i class="fa-solid fa-file-image"></i>
-        <h3>lovart</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://bolt.new/" target="_blank"></a>
-        <i class="fa-solid fa-bolt"></i>
-        <h3>bolt.new</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://artificialanalysis.ai/" target="_blank"></a>
-        <i class="fa-solid fa-chart-line"></i>
-        <h3>Artificial Analysis</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.perchai.app/" target="_blank"></a>
-        <i class="fa-solid fa-crow"></i>
-        <h3>perchai.app</h3>
+
+  <main id="main" tabindex="-1">
+    <search class="search-bar" aria-label="搜索链接">
+      <label class="visually-hidden" for="search-input">搜索链接</label>
+      <input
+        id="search-input"
+        class="search-box"
+        type="search"
+        name="q"
+        placeholder="搜索链接..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+    </search>
+    <p class="search-status" id="search-status" role="status" aria-live="polite"></p>
+    <p class="empty-state" id="empty-state" hidden>没有匹配的链接，请换一个关键词。</p>
+    <section class="category" id="ai-search" aria-labelledby="ai-search-title" tabindex="-1">
+      <h2 class="category-title" id="ai-search-title">Ai搜索</h2>
+      <div class="link-grid">
+        <article class="link-card">
+          <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://chatglm.cn/" target="_blank" rel="noopener noreferrer"><span class="card-name">智谱清言</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-mobile-retro" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://mimo.xiaomi.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">mimo小米AI</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-openid" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://openrouter.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">openrouter</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.qianwen.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">千问国内版</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-google" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">chatgpt</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-paw" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.doubao.com/chat/" target="_blank" rel="noopener noreferrer"><span class="card-name">豆包</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-shuttle-space" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://space.coze.cn/" target="_blank" rel="noopener noreferrer"><span class="card-name">扣子空间</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-rocketchat" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://chat.qwen.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">通义千问</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-regular fa-moon" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://kimi.moonshot.cn/" target="_blank" rel="noopener noreferrer"><span class="card-name">kimi</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-dumpster-fire" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://yiyan.baidu.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">文心一言</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-robot" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://hunyuan.tencent.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">腾讯混元</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-minimize" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.minimax.io/" target="_blank" rel="noopener noreferrer"><span class="card-name">minimax</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-z" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://chat.z.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">z.ai</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-robot" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">google AIstudio</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-google-plus" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">gemini</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-google-plus" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://labs.google/" target="_blank" rel="noopener noreferrer"><span class="card-name">labs.google</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-google-plus" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://jules.google.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">jules.google</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-square-google-plus" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://stitch.withgoogle.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">stitch.withgoogle</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-windows" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://copilot.microsoft.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">copilot</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-microchip" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://build.nvidia.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">nvidia</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-robot" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://yuanbao.tencent.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">腾讯元宝</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-robot" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.firecrawl.dev/" target="_blank" rel="noopener noreferrer"><span class="card-name">firecrawl</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-brain" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://mistral.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">mistral</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-group-arrows-rotate" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://groq.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">groq</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-key" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.skills.sh/" target="_blank" rel="noopener noreferrer"><span class="card-name">skills</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-rocketchat" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://ollama.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">ollama</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-mask" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://zenmux.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">zenmux</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-chalkboard" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://chutes.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">chutes.ai</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-face-rolling-eyes" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://huggingface.co/" target="_blank" rel="noopener noreferrer"><span class="card-name">huggingface</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-robot" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://lmarena.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">lmarena</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-robot" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://is-agentic.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">is-agentic</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-codepen" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://freeinference.org/" target="_blank" rel="noopener noreferrer"><span class="card-name">freeinference</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://grok.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">grok</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-box" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://instabox.sh/" target="_blank" rel="noopener noreferrer"><span class="card-name">instabox</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://agnes-ai.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">agnes-ai</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-v" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://v0.dev/" target="_blank" rel="noopener noreferrer"><span class="card-name">v0</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-dove" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://duck.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">Duck.ai</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-rocketchat" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.deepseek.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">deepseek</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-rocketchat" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://ying.baichuan-ai.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">百小应医疗大模型</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-rocketchat" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.genspark.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">genspark.ai</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://firebase.google.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">firebase.google</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-google-plus" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://flow.google.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">Google Flow</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.404s.design/" target="_blank" rel="noopener noreferrer"><span class="card-name">404s.design</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.streamlake.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">streamlake.ai</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-robot" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://freebuff.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">freebuff</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://ampcode.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">ampcode</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-brain" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://deepai.org/" target="_blank" rel="noopener noreferrer"><span class="card-name">DeepAI</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-confluence" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://siliconflow.cn/" target="_blank" rel="noopener noreferrer"><span class="card-name">硅基流动</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-code-branch" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.modelscope.cn/" target="_blank" rel="noopener noreferrer"><span class="card-name">魔塔社区</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://maas.xfyun.cn/" target="_blank" rel="noopener noreferrer"><span class="card-name">讯飞星辰MaaS</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-camera" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://youmind.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">youmind</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-file-image" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.lovart.ai/zh/home" target="_blank" rel="noopener noreferrer"><span class="card-name">lovart</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://bolt.new/" target="_blank" rel="noopener noreferrer"><span class="card-name">bolt.new</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-chart-line" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://artificialanalysis.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">Artificial Analysis</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-crow" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.perchai.app/" target="_blank" rel="noopener noreferrer"><span class="card-name">perchai.app</span></a></h3>
+        </article>
       </div>
     </section>
-    <h2 class="category-title" id="social">托管社交</h2>
-    <section class="link-grid">
-      <div class="link-card">
-        <a href="https://wasmer.io/" target="_blank"></a>
-        <i class="fa-regular fa-cloud"></i>
-        <h3>wasmer边缘计算</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://f-droid.org/" target="_blank"></a>
-        <i class="fa-brands fa-android"></i>
-        <h3>F-Droid</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://twitterxz.com/" target="_blank"></a>
-        <i class="fa-brands fa-x-twitter"></i>
-        <h3>推特视频下载</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.instagram.com" target="_blank"></a>
-        <i class="fa-brands fa-instagram"></i>
-        <h3>Instagram</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://render.com/" target="_blank"></a>
-        <i class="fa-solid fa-draw-polygon"></i>
-        <h3>render</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://deno.com/deploy" target="_blank"></a>
-        <i class="fa-solid fa-d"></i>
-        <h3>deno</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://surge.sh/" target="_blank"></a>
-        <i class="fa-brands fa-css"></i>
-        <h3>surge</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://vercel.com/" target="_blank"></a>
-        <i class="fa-solid fa-v"></i>
-        <h3>vercel</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.netlify.com/" target="_blank"></a>
-        <i class="fa-brands fa-n"></i>
-        <h3>netlify</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://railway.com/" target="_blank"></a>
-        <i class="fa-solid fa-train"></i>
-        <h3>railway</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://cloudzyro.com/" target="_blank"></a>
-        <i class="fa-solid fa-cloud"></i>
-        <h3>cloudzyro</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://zh.savefrom.net/" target="_blank"></a>
-        <i class="fa-solid fa-share-from-square"></i>
-        <h3>savefrom</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.apkmirror.com/" target="_blank"></a>
-        <i class="fa-brands fa-android"></i>
-        <h3>apkmirror</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.reddit.com" target="_blank"></a>
-        <i class="fa-brands fa-reddit"></i>
-        <h3>Reddit</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.downloadyoutubesubtitles.com/" target="_blank"></a>
-        <i class="fa-brands fa-youtube"></i>
-        <h3>油管字幕下载</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://github.com/" target="_blank"></a>
-        <i class="fa-brands fa-github"></i>
-        <h3>GitHub</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.y2mate.com/" target="_blank"></a>
-        <i class="fa-solid fa-download"></i>
-        <h3>油管视频下载</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://youtube.iiilab.com/" target="_blank"></a>
-        <i class="fa-solid fa-download"></i>
-        <h3>视频下载</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://suno.com/" target="_blank"></a>
-        <i class="fa-solid fa-music"></i>
-        <h3>suno</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://appwrite.io/" target="_blank"></a>
-        <i class="fa-solid fa-server"></i>
-        <h3>Appwrite</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://neon.tech/" target="_blank"></a>
-        <i class="fa-solid fa-database"></i>
-        <h3>Neon</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://turso.tech/" target="_blank"></a>
-        <i class="fa-solid fa-database"></i>
-        <h3>Turso</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://movn.ndjp.net/" target="_blank"></a>
-        <i class="fa-solid fa-tv"></i>
-        <h3>电影导航</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://zhuiju.ndjp.net/" target="_blank"></a>
-        <i class="fa-solid fa-film"></i>
-        <h3>追剧导航</h3>
+    <section class="category" id="social" aria-labelledby="social-title" tabindex="-1">
+      <h2 class="category-title" id="social-title">托管社交</h2>
+      <div class="link-grid">
+        <article class="link-card">
+          <i class="fa-regular fa-cloud" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://wasmer.io/" target="_blank" rel="noopener noreferrer"><span class="card-name">wasmer边缘计算</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-android" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://f-droid.org/" target="_blank" rel="noopener noreferrer"><span class="card-name">F-Droid</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://twitterxz.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">推特视频下载</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.instagram.com" target="_blank" rel="noopener noreferrer"><span class="card-name">Instagram</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-draw-polygon" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://render.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">render</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-d" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://deno.com/deploy" target="_blank" rel="noopener noreferrer"><span class="card-name">deno</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-css" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://surge.sh/" target="_blank" rel="noopener noreferrer"><span class="card-name">surge</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-v" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://vercel.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">vercel</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-n" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.netlify.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">netlify</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-train" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://railway.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">railway</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://cloudzyro.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">cloudzyro</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-share-from-square" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://zh.savefrom.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">savefrom</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-android" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.apkmirror.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">apkmirror</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-reddit" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.reddit.com" target="_blank" rel="noopener noreferrer"><span class="card-name">Reddit</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.downloadyoutubesubtitles.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">油管字幕下载</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-github" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://github.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">GitHub</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-download" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.y2mate.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">油管视频下载</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-download" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://youtube.iiilab.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">视频下载</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-music" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://suno.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">suno</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-server" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://appwrite.io/" target="_blank" rel="noopener noreferrer"><span class="card-name">Appwrite</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-database" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://neon.tech/" target="_blank" rel="noopener noreferrer"><span class="card-name">Neon</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-database" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://turso.tech/" target="_blank" rel="noopener noreferrer"><span class="card-name">Turso</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-tv" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://movn.ndjp.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">电影导航</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-film" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://zhuiju.ndjp.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">追剧导航</span></a></h3>
+        </article>
       </div>
     </section>
-    <h2 class="category-title" id="tools">实用工具</h2>
-    <section class="link-grid">
-      <div class="link-card">
-        <a href="https://mockaddress.com/" target="_blank"></a>
-        <i class="fa-solid fa-location-dot"></i>
-        <h3>MockAddress地址生成器</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://privatebin.net/" target="_blank"></a>
-        <i class="fa-solid fa-link"></i>
-        <h3>privatebin在线粘贴板</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://dynv6.com/" target="_blank"></a>
-        <i class="fa-solid fa-network-wired"></i>
-        <h3>dynv6</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://fast.com/" target="_blank"></a>
-        <i class="fa-solid fa-gauge-high"></i>
-        <h3>网速测试</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.cloudns.net/" target="_blank"></a>
-        <i class="fa-solid fa-cloud"></i>
-        <h3>Cloudns</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.cloudflare.com/zh-cn/" target="_blank"></a>
-        <i class="fa-solid fa-shield-halved"></i>
-        <h3>Cloudflare</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://ygpy.net/" target="_blank"></a>
-        <i class="fa-solid fa-user-group"></i>
-        <h3>一个朋友</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://notebooklm.google/" target="_blank"></a>
-        <i class="fa-solid fa-book"></i>
-        <h3>谷歌笔记</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://unify.light-ai.top/" target="_blank"></a>
-        <i class="fa-solid fa-envelope"></i>
-        <h3>SenseNova Studio信息图</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://vercel.com/drop" target="_blank"></a>
-        <i class="fa-solid fa-droplet"></i>
-        <h3>vercel-drop</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://ip.sb/" target="_blank"></a>
-        <i class="fa-solid fa-location-dot"></i>
-        <h3>IP查询</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://dns.he.net/" target="_blank"></a>
-        <i class="fa-solid fa-network-wired"></i>
-        <h3>dns.he域名托管</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.site.ac/" target="_blank"></a>
-        <i class="fa-solid fa-right-left"></i>
-        <h3>Site域名转发</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://zh.go-to-library.sk/" target="_blank"></a>
-        <i class="fa-solid fa-book-reader"></i>
-        <h3>Z-Library</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://domain.digitalplat.org/" target="_blank"></a>
-        <i class="fa-solid fa-globe"></i>
-        <h3>us.kg域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.spaceship.com/zh/" target="_blank"></a>
-        <i class="fa-solid fa-rocket"></i>
-        <h3>Spaceship廉价域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.namecheap.com/" target="_blank"></a>
-        <i class="fa-solid fa-rocket"></i>
-        <h3>namecheap廉价域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.racknerd.com/" target="_blank"></a>
-        <i class="fa-solid fa-server"></i>
-        <h3>racknerd</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://fontawesome.com/" target="_blank"></a>
-        <i class="fa-solid fa-icons"></i>
-        <h3>FontAwesome图标</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://worldvectorlogo.com/" target="_blank"></a>
-        <i class="fa-regular fa-font-awesome"></i>
-        <h3>logosvg</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://scamalytics.com/" target="_blank"></a>
-        <i class="fa-solid fa-icons"></i>
-        <h3>ip清洁度查询</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://test-ipv6.com/" target="_blank"></a>
-        <i class="fa-solid fa-ethernet"></i>
-        <h3>test-ipv6</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://html.zone/ip" target="_blank"></a>
-        <i class="fa-brands fa-sourcetree"></i>
-        <h3>zone/ip</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.lumiproxy.com/zh-hans/online-proxy/proxysite/" target="_blank"></a>
-        <i class="fa-solid fa-unlock"></i>
-        <h3>免费网络代理</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://ipcheck.ing/" target="_blank"></a>
-        <i class="fa-solid fa-location-dot"></i>
-        <h3>ipcheck</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://console.cron-job.org/" target="_blank"></a>
-        <i class="fa-solid fa-ethernet"></i>
-        <h3>定时任务cron-job</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://uptimerobot.com/" target="_blank"></a>
-        <i class="fa-solid fa-location-dot"></i>
-        <h3>uptimerobot</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://forwardemail.net/" target="_blank"></a>
-        <i class="fa-solid fa-envelopes-bulk"></i>
-        <h3>forwardemail</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://improvmx.com/" target="_blank"></a>
-        <i class="fa-solid fa-envelopes-bulk"></i>
-        <h3>improvmx</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.objectremover.com/" target="_blank"></a>
-        <i class="fa-solid fa-object-group"></i>
-        <h3>objectremover去水印</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://hostry.com/" target="_blank"></a>
-        <i class="fa-solid fa-clock-rotate-left"></i>
-        <h3>hostryDNS域名托管</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.sitelutions.com/" target="_blank"></a>
-        <i class="fa-solid fa-sitemap"></i>
-        <h3>免费域名sitelutions</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.changeip.com/" target="_blank"></a>
-        <i class="fa-solid fa-satellite-dish"></i>
-        <h3>免费域名changeip</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://dnsexit.com/" target="_blank"></a>
-        <i class="fa-solid fa-users"></i>
-        <h3>免费域名dnsexit</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.gname.com/" target="_blank"></a>
-        <i class="fa-solid fa-users"></i>
-        <h3>免费域名gname</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.nslookup.io/" target="_blank"></a>
-        <i class="fa-solid fa-arrows-rotate"></i>
-        <h3>DNS查找nslookup</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://ping0.cc/" target="_blank"></a>
-        <i class="fa-solid fa-fingerprint"></i>
-        <h3>ping0</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://customer.l53.net/" target="_blank"></a>
-        <i class="fa-solid fa-fingerprint"></i>
-        <h3>L53免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://tools.pdf24.org/" target="_blank"></a>
-        <i class="fa-solid fa-file-pdf"></i>
-        <h3>PDF在线工具</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://supabase.com/" target="_blank"></a>
-        <i class="fa-brands fa-internet-explorer"></i>
-        <h3>supabase免费数据库</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.croxyproxy.rocks/_zh/" target="_blank"></a>
-        <i class="fa-solid fa-unlock"></i>
-        <h3>在线代理croxyproxy</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://doocs.github.io/md/" target="_blank"></a>
-        <i class="fa-regular fa-edit"></i>
-        <h3>微信Markdown编辑器</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.proxysite.com/" target="_blank"></a>
-        <i class="fa-solid fa-unlock"></i>
-        <h3>proxysite</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.serv00.com/" target="_blank"></a>
-        <i class="fa-solid fa-server"></i>
-        <h3>serv00</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.colocrossing.com/" target="_blank"></a>
-        <i class="fa-solid fa-server"></i>
-        <h3>colocrossing云服务vps</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://github.com/Molunerfinn/PicGo" target="_blank"></a>
-        <i class="fa-solid fa-cloud-arrow-up"></i>
-        <h3>PicGo</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://smms.app/" target="_blank"></a>
-        <i class="fa-solid fa-image"></i>
-        <h3>SM.MS</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://freeimage.host/" target="_blank"></a>
-        <i class="fa-solid fa-photo-film"></i>
-        <h3>FreeImageHost</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://cobalt.tools/" target="_blank"></a>
-        <i class="fa-brands fa-youtube"></i>
-        <h3>cobalt</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://isthisai.com/" target="_blank"></a>
-        <i class="fa-solid fa-code"></i>
-        <h3>AI鉴定isthisai</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://tinywow.com/" target="_blank"></a>
-        <i class="fa-brands fa-free-code-camp"></i>
-        <h3>tinywow</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://paywallbuster.com/" target="_blank"></a>
-        <i class="fa-solid fa-key"></i>
-        <h3>付费墙</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://paywallhub.ndjp.net/" target="_blank"></a>
-        <i class="fa-solid fa-unlock"></i>
-        <h3>PaywallHub</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://fmhy.net/" target="_blank"></a>
-        <i class="fa-regular fa-folder-open"></i>
-        <h3>fmhy</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.remove.bg/" target="_blank"></a>
-        <i class="fa-solid fa-image-portrait"></i>
-        <h3>remove</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://picwish.com/" target="_blank"></a>
-        <i class="fa-regular fa-image"></i>
-        <h3>picwish</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://domain.stackryze.com/" target="_blank"></a>
-        <i class="fa-solid fa-landmark-dome"></i>
-        <h3>免费域名Stackryze</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.hidoha.net/" target="_blank"></a>
-        <i class="fa-solid fa-fingerprint"></i>
-        <h3>免费域名HiDNS</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://pixabay.com/" target="_blank"></a>
-        <i class="fa-brands fa-pix"></i>
-        <h3>pixabay</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.infinityfree.com/" target="_blank"></a>
-        <i class="fa-solid fa-infinity"></i>
-        <h3>InfinityFree</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://anyvoice.net/" target="_blank"></a>
-        <i class="fa-solid fa-microphone"></i>
-        <h3>anyvoice</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://fish.audio/" target="_blank"></a>
-        <i class="fa-solid fa-fish"></i>
-        <h3>fish.audio</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://noiz.ai/" target="_blank"></a>
-        <i class="fa-solid fa-circle-notch"></i>
-        <h3>noizai</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://design.ndjp.net/" target="_blank"></a>
-        <i class="fa-solid fa-file-audio"></i>
-        <h3>Design Radar设计灵感导航</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://desec.io/" target="_blank"></a>
-        <i class="fa-solid fa-anchor"></i>
-        <h3>desec免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://lovable.dev/" target="_blank"></a>
-        <i class="fa-solid fa-shield-heart"></i>
-        <h3>lovable网站生成</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://ndjp.net/" target="_blank"></a>
-        <i class="fa-solid fa-globe"></i>
-        <h3>ndjp免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.dynu.com/" target="_blank"></a>
-        <i class="fa-solid fa-globe"></i>
-        <h3>dynu免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://zone.id/" target="_blank"></a>
-        <i class="fa-solid fa-id-card-clip"></i>
-        <h3>zone免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://my.dnshe.com/" target="_blank"></a>
-        <i class="fa-solid fa-id-card-clip"></i>
-        <h3>dnshe免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://x10hosting.com/" target="_blank"></a>
-        <i class="fa-solid fa-ghost"></i>
-        <h3>x10hosting免费托管</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.nodeloc.com/" target="_blank"></a>
-        <i class="fa-brands fa-hashnode"></i>
-        <h3>nodeloc社区</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://same.new/" target="_blank"></a>
-        <i class="fa-solid fa-copy"></i>
-        <h3>same复制网站</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://katabump.com/" target="_blank"></a>
-        <i class="fa-solid fa-cloud"></i>
-        <h3>KataBump免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://zoneabc.net/" target="_blank"></a>
-        <i class="fa-solid fa-cloud"></i>
-        <h3>免费域名zoneabc</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://nic.gv.uy/" target="_blank"></a>
-        <i class="fa-solid fa-cloud"></i>
-        <h3>免费域名gv.uy</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://isroot.in/" target="_blank"></a>
-        <i class="fa-solid fa-cloud"></i>
-        <h3>免费域名isroot</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.subeasy.ai/zh-CN" target="_blank"></a>
-        <i class="fa-solid fa-closed-captioning"></i>
-        <h3>subeasy字幕</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://cardify.godsbee.com/" target="_blank"></a>
-        <i class="fa-solid fa-credit-card"></i>
-        <h3>知识卡片</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.webhostmost.com/" target="_blank"></a>
-        <i class="fa-solid fa-web-awesome"></i>
-        <h3>webhostmost网站托管</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://edgeone.ai/" target="_blank"></a>
-        <i class="fa-brands fa-edge"></i>
-        <h3>edgeone</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://cyberpanel.net/" target="_blank"></a>
-        <i class="fa-solid fa-graduation-cap"></i>
-        <h3>cyberpanel免费VPN</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.stormkit.io/" target="_blank"></a>
-        <i class="fa-solid fa-cloud"></i>
-        <h3>Stormkit</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://1984.hosting/" target="_blank"></a>
-        <i class="fa-solid fa-network-wired"></i>
-        <h3>1984免费DNS托管</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://dash.int.yt/" target="_blank"></a>
-        <i class="fa-solid fa-globe"></i>
-        <h3>int.yt免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://nssnap.com/" target="_blank"></a>
-        <i class="fa-solid fa-globe"></i>
-        <h3>nssnap免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://devs.surf/" target="_blank"></a>
-        <i class="fa-solid fa-water"></i>
-        <h3>devs.surf 免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://yunamo.com/" target="_blank"></a>
-        <i class="fa-solid fa-earth-asia"></i>
-        <h3>yunamo  免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://devs.li/" target="_blank"></a>
-        <i class="fa-solid fa-code"></i>
-        <h3>devs.li 免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://freedns.my/" target="_blank"></a>
-        <i class="fa-solid fa-network-wired"></i>
-        <h3>freedns免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://nic.fj.kg/" target="_blank"></a>
-        <i class="fa-solid fa-globe"></i>
-        <h3>Zerexa Domains 免费域名</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://pinme.eth.limo/" target="_blank"></a>
-        <i class="fa-solid fa-thumbtack"></i>
-        <h3>PinMe</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://sms24.me/" target="_blank"></a>
-        <i class="fa-solid fa-comment-sms"></i>
-        <h3>sms24免费接码</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://openverse.org/" target="_blank"></a>
-        <i class="fa-brands fa-creative-commons"></i>
-        <h3>Openverse</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://hackerbooks.qiaomu.ai/" target="_blank"></a>
-        <i class="fa-solid fa-book-bookmark"></i>
-        <h3>黑客书架</h3>
+    <section class="category" id="tools" aria-labelledby="tools-title" tabindex="-1">
+      <h2 class="category-title" id="tools-title">实用工具</h2>
+      <div class="link-grid">
+        <article class="link-card">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://mockaddress.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">MockAddress地址生成器</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-link" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://privatebin.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">privatebin在线粘贴板</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://dynv6.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">dynv6</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://fast.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">网速测试</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.cloudns.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">Cloudns</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.cloudflare.com/zh-cn/" target="_blank" rel="noopener noreferrer"><span class="card-name">Cloudflare</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-user-group" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://ygpy.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">一个朋友</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-book" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://notebooklm.google/" target="_blank" rel="noopener noreferrer"><span class="card-name">谷歌笔记</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://unify.light-ai.top/" target="_blank" rel="noopener noreferrer"><span class="card-name">SenseNova Studio信息图</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-droplet" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://vercel.com/drop" target="_blank" rel="noopener noreferrer"><span class="card-name">vercel-drop</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://ip.sb/" target="_blank" rel="noopener noreferrer"><span class="card-name">IP查询</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://dns.he.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">dns.he域名托管</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-right-left" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.site.ac/" target="_blank" rel="noopener noreferrer"><span class="card-name">Site域名转发</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-book-reader" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://zh.go-to-library.sk/" target="_blank" rel="noopener noreferrer"><span class="card-name">Z-Library</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://domain.digitalplat.org/" target="_blank" rel="noopener noreferrer"><span class="card-name">us.kg域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.spaceship.com/zh/" target="_blank" rel="noopener noreferrer"><span class="card-name">Spaceship廉价域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.namecheap.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">namecheap廉价域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-server" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.racknerd.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">racknerd</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-icons" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://fontawesome.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">FontAwesome图标</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-regular fa-font-awesome" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://worldvectorlogo.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">logosvg</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-icons" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://scamalytics.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">ip清洁度查询</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-ethernet" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://test-ipv6.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">test-ipv6</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-sourcetree" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://html.zone/ip" target="_blank" rel="noopener noreferrer"><span class="card-name">zone/ip</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-unlock" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.lumiproxy.com/zh-hans/online-proxy/proxysite/" target="_blank" rel="noopener noreferrer"><span class="card-name">免费网络代理</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://ipcheck.ing/" target="_blank" rel="noopener noreferrer"><span class="card-name">ipcheck</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-ethernet" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://console.cron-job.org/" target="_blank" rel="noopener noreferrer"><span class="card-name">定时任务cron-job</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://uptimerobot.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">uptimerobot</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-envelopes-bulk" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://forwardemail.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">forwardemail</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-envelopes-bulk" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://improvmx.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">improvmx</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-object-group" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.objectremover.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">objectremover去水印</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://hostry.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">hostryDNS域名托管</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.sitelutions.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">免费域名sitelutions</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-satellite-dish" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.changeip.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">免费域名changeip</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-users" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://dnsexit.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">免费域名dnsexit</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-users" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.gname.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">免费域名gname</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.nslookup.io/" target="_blank" rel="noopener noreferrer"><span class="card-name">DNS查找nslookup</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-fingerprint" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://ping0.cc/" target="_blank" rel="noopener noreferrer"><span class="card-name">ping0</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-fingerprint" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://customer.l53.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">L53免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-file-pdf" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://tools.pdf24.org/" target="_blank" rel="noopener noreferrer"><span class="card-name">PDF在线工具</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-internet-explorer" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://supabase.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">supabase免费数据库</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-unlock" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.croxyproxy.rocks/_zh/" target="_blank" rel="noopener noreferrer"><span class="card-name">在线代理croxyproxy</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-regular fa-edit" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://doocs.github.io/md/" target="_blank" rel="noopener noreferrer"><span class="card-name">微信Markdown编辑器</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-unlock" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.proxysite.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">proxysite</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-server" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.serv00.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">serv00</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-server" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.colocrossing.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">colocrossing云服务vps</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://github.com/Molunerfinn/PicGo" target="_blank" rel="noopener noreferrer"><span class="card-name">PicGo</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-image" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://smms.app/" target="_blank" rel="noopener noreferrer"><span class="card-name">SM.MS</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-photo-film" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://freeimage.host/" target="_blank" rel="noopener noreferrer"><span class="card-name">FreeImageHost</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-youtube" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://cobalt.tools/" target="_blank" rel="noopener noreferrer"><span class="card-name">cobalt</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://isthisai.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">AI鉴定isthisai</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-free-code-camp" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://tinywow.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">tinywow</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-key" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://paywallbuster.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">付费墙</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-unlock" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://paywallhub.ndjp.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">PaywallHub</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://fmhy.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">fmhy</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-image-portrait" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.remove.bg/" target="_blank" rel="noopener noreferrer"><span class="card-name">remove</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-regular fa-image" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://picwish.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">picwish</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-landmark-dome" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://domain.stackryze.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">免费域名Stackryze</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-fingerprint" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.hidoha.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">免费域名HiDNS</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-pix" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://pixabay.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">pixabay</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-infinity" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.infinityfree.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">InfinityFree</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-microphone" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://anyvoice.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">anyvoice</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-fish" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://fish.audio/" target="_blank" rel="noopener noreferrer"><span class="card-name">fish.audio</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-circle-notch" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://noiz.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">noizai</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-file-audio" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://design.ndjp.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">Design Radar设计灵感导航</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-anchor" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://desec.io/" target="_blank" rel="noopener noreferrer"><span class="card-name">desec免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://lovable.dev/" target="_blank" rel="noopener noreferrer"><span class="card-name">lovable网站生成</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://ndjp.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">ndjp免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.dynu.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">dynu免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-id-card-clip" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://zone.id/" target="_blank" rel="noopener noreferrer"><span class="card-name">zone免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-id-card-clip" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://my.dnshe.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">dnshe免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-ghost" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://x10hosting.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">x10hosting免费托管</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-hashnode" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.nodeloc.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">nodeloc社区</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-copy" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://same.new/" target="_blank" rel="noopener noreferrer"><span class="card-name">same复制网站</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://katabump.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">KataBump免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://zoneabc.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">免费域名zoneabc</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://nic.gv.uy/" target="_blank" rel="noopener noreferrer"><span class="card-name">免费域名gv.uy</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://isroot.in/" target="_blank" rel="noopener noreferrer"><span class="card-name">免费域名isroot</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-closed-captioning" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.subeasy.ai/zh-CN" target="_blank" rel="noopener noreferrer"><span class="card-name">subeasy字幕</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-credit-card" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://cardify.godsbee.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">知识卡片</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-web-awesome" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.webhostmost.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">webhostmost网站托管</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-edge" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://edgeone.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">edgeone</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://cyberpanel.net/" target="_blank" rel="noopener noreferrer"><span class="card-name">cyberpanel免费VPN</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.stormkit.io/" target="_blank" rel="noopener noreferrer"><span class="card-name">Stormkit</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://1984.hosting/" target="_blank" rel="noopener noreferrer"><span class="card-name">1984免费DNS托管</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://dash.int.yt/" target="_blank" rel="noopener noreferrer"><span class="card-name">int.yt免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://nssnap.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">nssnap免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-water" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://devs.surf/" target="_blank" rel="noopener noreferrer"><span class="card-name">devs.surf 免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-earth-asia" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://yunamo.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">yunamo  免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-code" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://devs.li/" target="_blank" rel="noopener noreferrer"><span class="card-name">devs.li 免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://freedns.my/" target="_blank" rel="noopener noreferrer"><span class="card-name">freedns免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-globe" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://nic.fj.kg/" target="_blank" rel="noopener noreferrer"><span class="card-name">Zerexa Domains 免费域名</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-thumbtack" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://pinme.eth.limo/" target="_blank" rel="noopener noreferrer"><span class="card-name">PinMe</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-comment-sms" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://sms24.me/" target="_blank" rel="noopener noreferrer"><span class="card-name">sms24免费接码</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-creative-commons" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://openverse.org/" target="_blank" rel="noopener noreferrer"><span class="card-name">Openverse</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-book-bookmark" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://hackerbooks.qiaomu.ai/" target="_blank" rel="noopener noreferrer"><span class="card-name">黑客书架</span></a></h3>
+        </article>
       </div>
     </section>
-    <h2 class="category-title" id="tech-news">科技资讯</h2>
-    <section class="link-grid">
-      <div class="link-card">
-        <a href="https://www.techcrunch.com" target="_blank"></a>
-        <i class="fa-solid fa-newspaper"></i>
-        <h3>TechCrunch</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.wired.com" target="_blank"></a>
-        <i class="fa-solid fa-bolt"></i>
-        <h3>Wired</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.theverge.com" target="_blank"></a>
-        <i class="fa-solid fa-laptop"></i>
-        <h3>The Verge</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://arstechnica.com" target="_blank"></a>
-        <i class="fa-solid fa-rocket"></i>
-        <h3>Ars Technica</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.engadget.com" target="_blank"></a>
-        <i class="fa-solid fa-mobile-screen"></i>
-        <h3>Engadget</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://scitechdaily.com/" target="_blank"></a>
-        <i class="fa-solid fa-microscope"></i>
-        <h3>科技日报</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://techradar.com" target="_blank"></a>
-        <i class="fa-solid fa-satellite"></i>
-        <h3>TechRadar</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.opensourceprojects.dev/" target="_blank"></a>
-        <i class="fa-regular fa-folder-open"></i>
-        <h3>精彩的开源项目</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.cnbeta.com.tw/" target="_blank"></a>
-        <i class="fa-solid fa-circle-info"></i>
-        <h3>cnbeta</h3>
+    <section class="category" id="tech-news" aria-labelledby="tech-news-title" tabindex="-1">
+      <h2 class="category-title" id="tech-news-title">科技资讯</h2>
+      <div class="link-grid">
+        <article class="link-card">
+          <i class="fa-solid fa-newspaper" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.techcrunch.com" target="_blank" rel="noopener noreferrer"><span class="card-name">TechCrunch</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.wired.com" target="_blank" rel="noopener noreferrer"><span class="card-name">Wired</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-laptop" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.theverge.com" target="_blank" rel="noopener noreferrer"><span class="card-name">The Verge</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-rocket" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://arstechnica.com" target="_blank" rel="noopener noreferrer"><span class="card-name">Ars Technica</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-mobile-screen" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.engadget.com" target="_blank" rel="noopener noreferrer"><span class="card-name">Engadget</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-microscope" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://scitechdaily.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">科技日报</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-satellite" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://techradar.com" target="_blank" rel="noopener noreferrer"><span class="card-name">TechRadar</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-regular fa-folder-open" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.opensourceprojects.dev/" target="_blank" rel="noopener noreferrer"><span class="card-name">精彩的开源项目</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.cnbeta.com.tw/" target="_blank" rel="noopener noreferrer"><span class="card-name">cnbeta</span></a></h3>
+        </article>
       </div>
     </section>
-    <h2 class="category-title" id="cloud-storage">云存储</h2>
-    <section class="link-grid">
-      <div class="link-card">
-        <a href="https://www.dropbox.com" target="_blank"></a>
-        <i class="fa-brands fa-dropbox"></i>
-        <h3>Dropbox</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://drive.google.com" target="_blank"></a>
-        <i class="fa-brands fa-google-drive"></i>
-        <h3>Google Drive</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://onedrive.live.com" target="_blank"></a>
-        <i class="fa-brands fa-microsoft"></i>
-        <h3>OneDrive</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.box.com" target="_blank"></a>
-        <i class="fa-solid fa-box"></i>
-        <h3>Box</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.mediafire.com" target="_blank"></a>
-        <i class="fa-solid fa-file"></i>
-        <h3>MediaFire</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://mega.nz" target="_blank"></a>
-        <i class="fa-solid fa-cloud-arrow-up"></i>
-        <h3>MEGA</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://mypikpak.com/" target="_blank"></a>
-        <i class="fa-solid fa-cloud"></i>
-        <h3>PikPak</h3>
+    <section class="category" id="cloud-storage" aria-labelledby="cloud-storage-title" tabindex="-1">
+      <h2 class="category-title" id="cloud-storage-title">云存储</h2>
+      <div class="link-grid">
+        <article class="link-card">
+          <i class="fa-brands fa-dropbox" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.dropbox.com" target="_blank" rel="noopener noreferrer"><span class="card-name">Dropbox</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-google-drive" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://drive.google.com" target="_blank" rel="noopener noreferrer"><span class="card-name">Google Drive</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-microsoft" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://onedrive.live.com" target="_blank" rel="noopener noreferrer"><span class="card-name">OneDrive</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-box" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.box.com" target="_blank" rel="noopener noreferrer"><span class="card-name">Box</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-file" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.mediafire.com" target="_blank" rel="noopener noreferrer"><span class="card-name">MediaFire</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://mega.nz" target="_blank" rel="noopener noreferrer"><span class="card-name">MEGA</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://mypikpak.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">PikPak</span></a></h3>
+        </article>
       </div>
     </section>
-    <h2 class="category-title" id="email">电子邮箱</h2>
-    <section class="link-grid">
-      <div class="link-card">
-        <a href="https://www.zoho.com/mail/" target="_blank"></a>
-        <i class="fa-solid fa-envelope"></i>
-        <h3>Zoho Mail企业邮箱</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://outlook.live.com" target="_blank"></a>
-        <i class="fa-brands fa-microsoft"></i>
-        <h3>Outlook</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://cock.li/" target="_blank"></a>
-        <i class="fa-solid fa-envelope-open"></i>
-        <h3>cock邮箱</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://disroot.org/" target="_blank"></a>
-        <i class="fa-solid fa-envelope-circle-check"></i>
-        <h3>disroot邮箱</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://www.protonmail.com" target="_blank"></a>
-        <i class="fa-solid fa-shield-halved"></i>
-        <h3>ProtonMail</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://tinkmail.me/" target="_blank"></a>
-        <i class="fa-brands fa-qq"></i>
-        <h3>tinkmail企业邮箱</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://tuta.com/" target="_blank"></a>
-        <i class="fa-solid fa-at"></i>
-        <h3>tuta 邮箱</h3>
-      </div>
-      <div class="link-card">
-        <a href="https://edumail.su/" target="_blank"></a>
-        <i class="fa-solid fa-envelopes-bulk"></i>
-        <h3>临时教育邮箱</h3>
+    <section class="category" id="email" aria-labelledby="email-title" tabindex="-1">
+      <h2 class="category-title" id="email-title">电子邮箱</h2>
+      <div class="link-grid">
+        <article class="link-card">
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.zoho.com/mail/" target="_blank" rel="noopener noreferrer"><span class="card-name">Zoho Mail企业邮箱</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-microsoft" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://outlook.live.com" target="_blank" rel="noopener noreferrer"><span class="card-name">Outlook</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-envelope-open" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://cock.li/" target="_blank" rel="noopener noreferrer"><span class="card-name">cock邮箱</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-envelope-circle-check" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://disroot.org/" target="_blank" rel="noopener noreferrer"><span class="card-name">disroot邮箱</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://www.protonmail.com" target="_blank" rel="noopener noreferrer"><span class="card-name">ProtonMail</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-brands fa-qq" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://tinkmail.me/" target="_blank" rel="noopener noreferrer"><span class="card-name">tinkmail企业邮箱</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-at" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://tuta.com/" target="_blank" rel="noopener noreferrer"><span class="card-name">tuta 邮箱</span></a></h3>
+        </article>
+        <article class="link-card">
+          <i class="fa-solid fa-envelopes-bulk" aria-hidden="true"></i>
+          <h3><a class="card-link" href="https://edumail.su/" target="_blank" rel="noopener noreferrer"><span class="card-name">临时教育邮箱</span></a></h3>
+        </article>
       </div>
     </section>
   </main>
   <footer>
     <p>© 2026 WebNav Hub. 保留所有权利。</p>
-    <nav>
+    <nav aria-label="页脚">
       <a href="#">隐私政策</a>
       <a href="#">使用条款</a>
       <a href="#">联系我们</a>

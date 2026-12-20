@@ -1,267 +1,228 @@
 // Main JavaScript file for WebNav Hub
 
-document.addEventListener("DOMContentLoaded", function () {
-  // Initialize navigation
-  initializeNavigation();
-  
-  // Initialize theme toggle
-  initializeThemeToggle();
-  
-  // Initialize search functionality
-  initializeSearch();
-  
-  // Initialize loading overlay
-  initializeLoadingOverlay();
-  
-  // Initialize category filtering
-  initializeCategoryFilter();
-  
-  // Handle hash changes for navigation
-  handleHashChange();
+document.addEventListener("DOMContentLoaded", () => {
+  initResponsiveNav();
+  initHeaderAutoHide();
+  initThemeToggle();
+  initScrollSpy();
+  initSearch();
 });
 
-// Navigation functionality
-function initializeNavigation() {
-  const navLinks = document.querySelectorAll("nav a");
-  
-  navLinks.forEach(function (link) {
-    link.addEventListener("click", function (e) {
-      e.preventDefault();
-      
-      // Remove active class from all links
-      navLinks.forEach((l) => l.classList.remove("active"));
-      
-      // Add active class to clicked link
-      this.classList.add("active");
-      
-      // Get target section
-      const targetId = this.getAttribute("href").split("#")[1];
-      const targetElement = document.getElementById(targetId);
-      
-      if (targetElement) {
-        // Smooth scroll to target
-        targetElement.scrollIntoView({ behavior: "smooth" });
-        
-        // Update URL hash
-        const newUrl = window.location.protocol +
-          "//" +
-          window.location.host +
-          window.location.pathname +
-          "#" +
-          targetId;
-        window.history.pushState({ path: newUrl }, "", newUrl);
-      }
-    });
-  });
-}
+// Responsive site navigation: inline links when the row fits, native popover otherwise.
+function initResponsiveNav() {
+  const header = document.querySelector(".site-header");
+  const inner = header?.querySelector(".header-inner");
+  const menu = document.getElementById("site-menu");
+  if (!header || !inner || !menu) return;
 
-// Theme toggle functionality
-function initializeThemeToggle() {
-  // Create theme toggle button if it doesn't exist
-  if (!document.querySelector('.theme-toggle')) {
-    const themeToggle = document.createElement('button');
-    themeToggle.className = 'theme-toggle';
-    themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
-    themeToggle.setAttribute('aria-label', 'Toggle dark/light theme');
-    document.body.appendChild(themeToggle);
-  }
-  
-  const themeToggle = document.querySelector('.theme-toggle');
-  const body = document.body;
-  
-  // Check for saved theme preference or default to dark
-  const currentTheme = localStorage.getItem('theme') || 'dark';
-  if (currentTheme === 'light') {
-    body.classList.add('light-theme');
-    themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
-  }
-  
-  // Toggle theme on button click
-  themeToggle.addEventListener('click', function() {
-    body.classList.toggle('light-theme');
-    
-    if (body.classList.contains('light-theme')) {
-      localStorage.setItem('theme', 'light');
-      themeToggle.innerHTML = '<i class="fa-solid fa-sun"></i>';
-    } else {
-      localStorage.setItem('theme', 'dark');
-      themeToggle.innerHTML = '<i class="fa-solid fa-moon"></i>';
+  const supportsPopover = typeof menu.showPopover === "function";
+  const isOpen = () =>
+    supportsPopover && menu.hasAttribute("popover") && menu.matches(":popover-open");
+  let lastWidth = -1;
+
+  const update = (force = false) => {
+    const width = inner.clientWidth;
+    // While collapsed, only remeasure when the header width grows.
+    if (!force && !header.classList.contains("is-wide") && width <= lastWidth) return;
+    lastWidth = width;
+
+    const wasOpen = isOpen();
+    header.classList.add("is-measuring");
+    menu.removeAttribute("popover");
+    header.classList.add("is-wide");
+
+    const wide = inner.scrollWidth <= inner.clientWidth;
+    header.classList.toggle("is-wide", wide);
+
+    if (!wide) {
+      menu.setAttribute("popover", "auto");
+      if (wasOpen) menu.showPopover();
     }
-  });
-}
 
-// Search functionality
-function initializeSearch() {
-  // Create search container if it doesn't exist
-  if (!document.querySelector('.search-container')) {
-    const searchContainer = document.createElement('div');
-    searchContainer.className = 'search-container';
-    
-    const searchBox = document.createElement('input');
-    searchBox.type = 'text';
-    searchBox.className = 'search-box';
-    searchBox.placeholder = '搜索链接...';
-    searchBox.setAttribute('aria-label', 'Search links');
-    
-    searchContainer.appendChild(searchBox);
-    
-    // Insert search container after nav
-    const nav = document.querySelector('nav');
-    nav.insertAdjacentElement('afterend', searchContainer);
-  }
-  
-  const searchBox = document.querySelector('.search-box');
-  const linkCards = document.querySelectorAll('.link-card');
-  
-  // Filter cards based on search input
-  searchBox.addEventListener('input', function() {
-    const searchTerm = this.value.toLowerCase();
-    
-    linkCards.forEach(card => {
-      const title = card.querySelector('h3').textContent.toLowerCase();
-      
-      if (title.includes(searchTerm)) {
-        card.style.display = '';
-      } else {
-        card.style.display = 'none';
-      }
-    });
-    
-    // Show/hide category titles based on visible cards
-    const categoryTitles = document.querySelectorAll('.category-title');
-    categoryTitles.forEach(title => {
-      const nextSection = title.nextElementSibling;
-      const visibleCards = nextSection.querySelectorAll('.link-card:not([style*="display: none"])');
-      
-      if (visibleCards.length === 0) {
-        title.style.display = 'none';
-      } else {
-        title.style.display = '';
-      }
-    });
-  });
-}
-
-// Loading overlay functionality
-function initializeLoadingOverlay() {
-  // Create loading overlay if it doesn't exist
-  if (!document.querySelector('.loading-overlay')) {
-    const loadingOverlay = document.createElement('div');
-    loadingOverlay.className = 'loading-overlay';
-    loadingOverlay.innerHTML = '<div class="loading-spinner"></div>';
-    document.body.appendChild(loadingOverlay);
-  }
-  
-  const loadingOverlay = document.querySelector('.loading-overlay');
-  
-  // Hide loading overlay when page is fully loaded
-  window.addEventListener('load', function() {
-    setTimeout(() => {
-      loadingOverlay.style.opacity = '0';
-      setTimeout(() => {
-        loadingOverlay.style.display = 'none';
-      }, 500);
-    }, 500);
-  });
-}
-
-// Category filtering functionality
-function initializeCategoryFilter() {
-  const navLinks = document.querySelectorAll('nav a');
-  
-  navLinks.forEach(link => {
-    link.addEventListener('click', function() {
-      // Get target category
-      const targetId = this.getAttribute('href').split('#')[1];
-      
-      // Hide all categories
-      const categories = document.querySelectorAll('.category-title');
-      categories.forEach(category => {
-        if (category.id === targetId) {
-          category.style.display = '';
-          category.nextElementSibling.style.display = '';
-        } else {
-          category.style.display = 'none';
-          category.nextElementSibling.style.display = 'none';
-        }
-      });
-      
-      // If "全部" or no specific category is selected, show all
-      if (targetId === '' || targetId === 'all') {
-        categories.forEach(category => {
-          category.style.display = '';
-          category.nextElementSibling.style.display = '';
-        });
-      }
-    });
-  });
-}
-
-// Handle hash changes for navigation
-function handleHashChange() {
-  function handleHash() {
-    const hash = window.location.hash;
-    
-    if (hash) {
-      const targetElement = document.getElementById(hash.substring(1));
-      
-      if (targetElement) {
-        // Smooth scroll to target
-        targetElement.scrollIntoView({ behavior: "smooth" });
-        
-        // Update active nav link
-        const activeLink = document.querySelector('nav a[href="' + hash + '"]');
-        const navLinks = document.querySelectorAll("nav a");
-        
-        if (activeLink) {
-          navLinks.forEach((l) => l.classList.remove("active"));
-          activeLink.classList.add("active");
-        }
-      }
-    }
-  }
-  
-  // Listen for hash changes
-  window.addEventListener("hashchange", handleHash);
-  
-  // Call on initial load
-  handleHash();
-}
-
-// Utility functions
-function debounce(func, wait) {
-  let timeout;
-  return function(...args) {
-    const context = this;
-    clearTimeout(timeout);
-    timeout = setTimeout(() => func.apply(context, args), wait);
+    requestAnimationFrame(() => header.classList.remove("is-measuring"));
   };
-}
 
-// Analytics for link clicks (optional)
-function trackLinkClick(linkName, category) {
-  // This is a placeholder for analytics integration
-  // You can replace this with your preferred analytics service
-  console.log(`Link clicked: ${linkName} in category: ${category}`);
-  
-  // Example: Google Analytics integration
-  // if (typeof gtag === 'function') {
-  //   gtag('event', 'click', {
-  //     'event_category': category,
-  //     'event_label': linkName
-  //   });
-  // }
-}
+  update(true);
 
-// Add click tracking to all link cards
-document.addEventListener("DOMContentLoaded", function() {
-  const linkCards = document.querySelectorAll('.link-card');
-  
-  linkCards.forEach(card => {
-    card.addEventListener('click', function() {
-      const linkName = this.querySelector('h3').textContent;
-      const category = this.closest('section').previousElementSibling.textContent;
-      trackLinkClick(linkName, category);
-    });
+  const observer = new ResizeObserver((entries) => {
+    const headerResized = entries.some((entry) => entry.target === inner);
+    update(headerResized);
   });
-});
+  observer.observe(inner);
+  observer.observe(menu);
+
+  // Close the mobile menu after the user picks a category.
+  menu.addEventListener("click", (event) => {
+    if (event.target.closest("a") && isOpen()) menu.hidePopover();
+  });
+}
+
+// Hide the header while scrolling down where scroll-state queries are missing.
+function initHeaderAutoHide() {
+  if (CSS.supports("container-type", "scroll-state")) return;
+  const header = document.querySelector(".site-header");
+  if (!header) return;
+
+  let lastY = window.scrollY;
+  window.addEventListener(
+    "scroll",
+    () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const y = Math.max(0, Math.min(window.scrollY, max));
+      if (y === lastY) return;
+      header.classList.toggle("is-hidden", y > lastY && y > header.offsetHeight);
+      lastY = y;
+    },
+    { passive: true }
+  );
+}
+
+// Theme toggle: dark by default; an explicit light or dark choice is stored.
+function initThemeToggle() {
+  const meta = document.querySelector('meta[name="color-scheme"]');
+  const toggle = document.querySelector(".theme-toggle");
+  if (!meta || !toggle) return;
+
+  const readStored = () => {
+    try {
+      const value = localStorage.getItem("color-scheme");
+      return value === "light" || value === "dark" ? value : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const writeStored = (value) => {
+    try {
+      localStorage.setItem("color-scheme", value);
+    } catch {
+      // Storage can be blocked; the theme still applies for this page view.
+    }
+  };
+
+  const applyStored = () => {
+    meta.content = readStored() ?? "dark";
+  };
+
+  toggle.addEventListener("click", () => {
+    const rendered = readStored() ?? "dark";
+    writeStored(rendered === "dark" ? "light" : "dark");
+    applyStored();
+  });
+
+  // Keep other tabs in sync.
+  window.addEventListener("storage", (event) => {
+    if (event.key === "color-scheme") applyStored();
+  });
+
+  applyStored();
+}
+
+// Scrollspy: CSS scroll-target-group + :target-current mark the active link visually.
+// This script mirrors the active section on a fallback class and aria-current so
+// assistive tech gets the state, including while the mobile popover is closed.
+function initScrollSpy() {
+  const menu = document.getElementById("site-menu");
+  if (!menu) return;
+
+  const links = [...menu.querySelectorAll('a[href^="#"]')];
+
+  const setCurrent = (id) => {
+    for (const link of links) {
+      const active = id !== null && link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("target-current", active);
+      if (active) link.setAttribute("aria-current", "true");
+      else link.removeAttribute("aria-current");
+    }
+  };
+
+  const sections = [...document.querySelectorAll("main .category[id]")];
+  if (!("IntersectionObserver" in window)) return;
+
+  // The band sits around the middle of the viewport, between the header and page end.
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) setCurrent(entry.target.id);
+      }
+    },
+    { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+  );
+  sections.forEach((section) => observer.observe(section));
+}
+
+// Live search: filter cards by name, hide empty categories, highlight matches.
+function initSearch() {
+  const input = document.getElementById("search-input");
+  const status = document.getElementById("search-status");
+  const empty = document.getElementById("empty-state");
+  if (!input) return;
+
+  const categories = [...document.querySelectorAll("main .category")];
+  const canHighlight = "highlights" in CSS && typeof Highlight === "function";
+  const items = [...document.querySelectorAll(".link-card")].map((card) => {
+    const nameEl = card.querySelector(".card-name");
+    return {
+      card,
+      nameEl,
+      text: (nameEl?.textContent ?? "").toLowerCase(),
+    };
+  });
+  let announceTimer;
+
+  const applyHighlight = (query) => {
+    if (!canHighlight) return;
+    CSS.highlights.delete("search-match");
+    if (!query) return;
+
+    const ranges = [];
+    for (const item of items) {
+      if (item.card.hidden || !item.nameEl) continue;
+      const node = item.nameEl.firstChild;
+      if (!node || node.nodeType !== Node.TEXT_NODE) continue;
+      const text = node.data.toLowerCase();
+      let start = 0;
+      while (true) {
+        const index = text.indexOf(query, start);
+        if (index === -1) break;
+        const range = new Range();
+        range.setStart(node, index);
+        range.setEnd(node, index + query.length);
+        ranges.push(range);
+        start = index + query.length;
+      }
+    }
+
+    if (ranges.length) {
+      CSS.highlights.set("search-match", new Highlight(...ranges));
+    }
+  };
+
+  const filter = () => {
+    const query = input.value.trim().toLowerCase();
+    let visibleCount = 0;
+
+    for (const category of categories) {
+      let visibleInCategory = 0;
+      for (const card of category.querySelectorAll(".link-card")) {
+        const name = (card.querySelector(".card-name")?.textContent ?? "").toLowerCase();
+        const match = !query || name.includes(query);
+        card.hidden = !match;
+        if (match) visibleInCategory += 1;
+      }
+      category.hidden = visibleInCategory === 0;
+      visibleCount += visibleInCategory;
+    }
+
+    if (empty) empty.hidden = visibleCount !== 0;
+    applyHighlight(query);
+
+    // Debounce the live announcement so typing does not spam screen readers.
+    clearTimeout(announceTimer);
+    announceTimer = setTimeout(() => {
+      if (status) status.textContent = query ? `找到 ${visibleCount} 个链接` : "";
+    }, 300);
+  };
+
+  input.addEventListener("input", filter);
+}

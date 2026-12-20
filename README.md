@@ -16,24 +16,24 @@ WebNav Hub 是一个静态网站导航页，收录 6 个分类共 198 个常用�
 | 电子邮箱 | `email` | 8 |
 | **合计** | | **198** |
 
-链接清单整理自参考页 [bbylw/p/index.html](https://github.com/bbylw/p/blob/main/index.html)。
+链接清单整理自参考页 [bbylw/p/index.html](https://github.com/bbylw/p/index.html)。
 
 ## ✨ 功能特点
 
-- **分类直达**：顶部粘性导航栏，点击平滑滚动到对应分类，并跟随滚动高亮当前分类
-- **实时搜索**：搜索框按名称筛选链接卡片，自动隐藏没有匹配结果的分类
-- **主题切换**：暗色/亮色主题一键切换，偏好保存在 `localStorage`
-- **响应式布局**：适配桌面、平板和移动设备
-- **卡片动效**：渐变主色、悬停动效和图标展示（Font Awesome）
+- **分类直达**：粘性顶栏在链接放不下时自动折叠为原生 Popover 菜单；点击分类滚动到对应区域，并跟随滚动高亮当前分类（`scroll-target-group` + `aria-current`）
+- **实时搜索**：按名称筛选链接卡片，自动隐藏没有匹配结果的分类，高亮匹配文字（CSS Custom Highlight API），并通过 live region 播报结果数量
+- **主题切换**：默认深色主题，可一键切换浅色；使用 `color-scheme` / `light-dark()`，选择保存在 `localStorage`
+- **语义化卡片**：每张卡片是 `<article>`，标题内是唯一的原生链接并铺满整张卡片作为点击区域
+- **响应式布局**：容器查询与 `clamp()` 流式缩放，适配桌面、平板和移动设备
 - **易于扩展**：纯静态 HTML/CSS/JS，无需构建步骤
 
 ## 🗂️ 项目结构
 
 ```
 nav/
-├── index.html        # 页面主体：导航栏、6 个分类和 198 张链接卡片
-├── css/style.css     # 样式、主题 CSS 变量、响应式规则
-├── js/main.js        # 导航、搜索、主题切换、分类筛选、点击统计占位
+├── index.html        # 页面主体：顶栏、搜索框、6 个分类和 198 张链接卡片
+├── css/style.css     # 设计变量（light-dark）、布局、响应式和动效
+├── js/main.js        # 响应式导航、主题切换、滚动高亮、实时搜索
 ├── assets/
 │   ├── favicon.svg   # 站点图标
 │   └── manifest.json # Web App Manifest
@@ -65,30 +65,31 @@ php -S localhost:8000
 
 ### 添加新的网站链接
 
-在 `index.html` 对应分类的 `<section class="link-grid">` 中添加一张卡片：
+在 `index.html` 对应分类的 `<div class="link-grid">` 中添加一张卡片：
 
 ```html
-<div class="link-card">
-  <a href="https://chatglm.cn/" target="_blank"></a>
-  <i class="fa-solid fa-comment-dots"></i>
-  <h3>智谱清言</h3>
-</div>
+<article class="link-card">
+  <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
+  <h3><a class="card-link" href="https://chatglm.cn/" target="_blank" rel="noopener noreferrer"><span class="card-name">智谱清言</span></a></h3>
+</article>
 ```
 
-替换 `href`、Font Awesome 图标类名和名称即可。
+替换 `href`、Font Awesome 图标类名和名称即可。图标是装饰性的，保持 `aria-hidden="true"`。
 
 ### 添加新的分类
 
-1. 在 `index.html` 的 `<main>` 中加入分类标题（`id` 用作锚点）和链接网格：
+1. 在 `index.html` 的 `<main>` 中新增一个分类区块（`id` 用作锚点，标题 `id` 为锚点 id 加 `-title`）：
 
    ```html
-   <h2 class="category-title" id="category-id">分类名称</h2>
-   <section class="link-grid">
-     <!-- 在这里添加链接卡片 -->
+   <section class="category" id="category-id" aria-labelledby="category-id-title" tabindex="-1">
+     <h2 class="category-title" id="category-id-title">分类名称</h2>
+     <div class="link-grid">
+       <!-- 在这里添加链接卡片 -->
+     </div>
    </section>
    ```
 
-2. 在顶部导航栏中加一项：
+2. 在顶栏导航列表 `#site-menu` 中加一项：
 
    ```html
    <li><a href="#category-id">分类名称</a></li>
@@ -96,23 +97,20 @@ php -S localhost:8000
 
 ### 修改颜色主题
 
-编辑 `css/style.css` 中 `:root` 的 CSS 变量：
+编辑 `css/style.css` 中 `:root` 的 `light-dark(浅色, 深色)` 变量，例如：
 
 ```css
 :root {
-  --primary-color: #ff9000;   /* 主色调 */
-  --primary-light: #ffb366;   /* 主色调亮色 */
-  --primary-dark: #cc7300;    /* 主色调暗色 */
-  --bg-color: #0d0d0d;        /* 页面背景 */
-  --card-bg-color: #1a1a1a;   /* 卡片背景 */
-  --text-color: #fff;         /* 正文颜色 */
-  --border-radius: 12px;
+  --primary: light-dark(#9a4f00, #ff9000);   /* 主色调 */
+  --bg: light-dark(#f8f9fa, #0d0d0d);        /* 页面背景 */
+  --surface: light-dark(#ffffff, #1a1a1a);   /* 卡片背景 */
+  --text: light-dark(#1a1a1a, #ffffff);      /* 正文颜色 */
   --card-radius: 16px;
   /* 其余变量见文件 */
 }
 ```
 
-亮色主题覆盖在 `body.light-theme` 下，暗色为默认主题。
+主题偏好保存在 `localStorage` 的 `color-scheme` 键中；没有保存值时默认使用深色主题。
 
 ## 🚀 部署
 
