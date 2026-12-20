@@ -27,6 +27,26 @@ WebNav Hub 是一个静态网站导航页，收录 6 个分类共 198 个常用�
 - **响应式布局**：容器查询与 `clamp()` 流式缩放，适配桌面、平板和移动设备
 - **易于扩展**：纯静态 HTML/CSS/JS，无需构建步骤
 
+## 🧭 现代 Web 指南
+
+本项目参考 [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) 的指南和 skills 做了全面优化，主要包括：
+
+- **内容优先**：去掉人为的加载遮罩，页面内容直接渲染
+- **语义化 HTML**：使用 `<header>`、`<nav>`、`<search>`、`<article>` 等原生元素
+- **原生主题**：用 `color-scheme` 和 `light-dark()` 实现默认深色主题；内联脚本在首次绘制前应用已保存的选择，避免闪烁
+- **现代 CSS 能力**：卡片使用容器查询和 `clamp()` 流式排版，导航高亮使用 `scroll-target-group` 和 `:target-current`，顶栏滚动自动隐藏使用 `scroll-state` 容器查询
+- **搜索高亮**：使用 CSS Custom Highlight API，不可用时自动跳过
+- **渐进增强**：新特性都有 JS 回退方案，例如滚动高亮、顶栏自动隐藏
+- **可访问性**：可见焦点样式、足够的点击区域、增强对比度、缩减动效和强制颜色模式
+
+可用官方扫描工具检查是否还有过时写法：
+
+```bash
+npx -y modern-web-guidance@latest legacy-scan . --json
+```
+
+当前扫描结果为 `totalFindings: 0`。
+
 ## 🗂️ 项目结构
 
 ```
