@@ -54,7 +54,10 @@
   <a class="skip-link" href="#main">跳到主要内容</a>
   <header class="site-header">
     <div class="header-inner">
-      <a class="site-logo" href="./">WebNav Hub</a>
+      <a class="site-logo" href="./" aria-label="WebNav Hub">
+        <img class="site-logo-mark" src="assets/favicon.svg" alt="" width="28" height="28" />
+        <span>WebNav Hub</span>
+      </a>
       <nav class="site-nav" aria-label="分类导航">
         <button
           class="menu-button"
@@ -91,6 +94,7 @@
   <main id="main" tabindex="-1">
     <search class="search-bar" aria-label="搜索链接">
       <label class="visually-hidden" for="search-input">搜索链接</label>
+      <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
       <input
         id="search-input"
         class="search-box"

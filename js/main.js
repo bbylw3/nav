@@ -13,6 +13,8 @@ function initResponsiveNav() {
   const header = document.querySelector(".site-header");
   const inner = header?.querySelector(".header-inner");
   const menu = document.getElementById("site-menu");
+  const logo = header?.querySelector(".site-logo");
+  const themeToggle = header?.querySelector(".theme-toggle");
   if (!header || !inner || !menu) return;
 
   const supportsPopover = typeof menu.showPopover === "function";
@@ -31,7 +33,15 @@ function initResponsiveNav() {
     menu.removeAttribute("popover");
     header.classList.add("is-wide");
 
-    const wide = inner.scrollWidth <= inner.clientWidth;
+    // Fit the inline row and keep clear space between the logo, links and toggle.
+    let wide = inner.scrollWidth <= inner.clientWidth;
+    if (wide && logo && themeToggle) {
+      const gap = 8;
+      const logoRight = logo.getBoundingClientRect().right;
+      const menuRect = menu.getBoundingClientRect();
+      const toggleLeft = themeToggle.getBoundingClientRect().left;
+      wide = logoRight + gap <= menuRect.left && menuRect.right + gap <= toggleLeft;
+    }
     header.classList.toggle("is-wide", wide);
 
     if (!wide) {
