@@ -57,7 +57,7 @@
 html {
   /* Lets the header react to scroll direction with a scroll-state query */
   container-type: scroll-state;
-  scroll-padding-block-start: 5rem;
+  scroll-padding-block-start: calc(var(--header-height, 3.75rem) + 1.25rem);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -184,15 +184,25 @@ li {
 }
 
 .header-inner {
-  /* Logo left, navigation centered, theme toggle right */
+  /* Mobile: brand and toggle on top, all category links below */
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "logo theme"
+    "nav nav";
   align-items: center;
-  gap: 0.5rem clamp(0.5rem, 2vw, 1rem);
+  gap: 0.375rem clamp(0.5rem, 2vw, 1rem);
   max-inline-size: 75rem;
   min-block-size: 3.75rem;
   margin-inline: auto;
   padding: 0.5rem clamp(0.75rem, 3vw, 1.5rem);
+}
+
+/* Wide: logo left, navigation centered, theme toggle right */
+.site-header.is-wide .header-inner {
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-areas: "logo nav theme";
+  gap: 0.5rem clamp(0.5rem, 2vw, 1rem);
 }
 
 /* Keep the row's natural width measurable */
@@ -201,9 +211,11 @@ li {
 }
 
 .site-logo {
+  grid-area: logo;
   justify-self: start;
   display: inline-flex;
   align-items: center;
+  min-block-size: 2.5rem;
   gap: 0.5rem;
   font-size: clamp(1.1rem, 1rem + 0.8vw, 1.35rem);
   font-weight: 800;
@@ -228,77 +240,27 @@ li {
 }
 
 .site-nav {
-  justify-self: center;
+  grid-area: nav;
+  justify-self: stretch;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-@media (max-width: 520px) {
-  .site-logo span {
-    display: none;
-  }
+.site-header.is-wide .site-nav {
+  justify-self: center;
 }
 
-.menu-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-block-size: 2.5rem;
-  min-inline-size: 2.5rem;
-  padding: 0.4rem 0.9rem;
-  border: 1px solid var(--control-border);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text);
-  font: inherit;
-  font-size: 0.95rem;
-  font-weight: 600;
-  cursor: pointer;
-  anchor-name: --menu-button;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.menu-button:hover {
-  border-color: var(--primary);
-  background: var(--surface-hover);
-}
-
+/* Mobile: all category links shown as a compact three-column grid */
 .site-menu {
   scroll-target-group: auto;
-  position: fixed;
-  inset: auto;
-  inset-block-start: 4rem; /* Fallback without anchor positioning */
-  inset-block-start: anchor(--menu-button bottom);
-  inset-inline-end: max(1rem, env(safe-area-inset-right, 0px));
-  inline-size: min(80dvw, 16rem);
-  max-block-size: calc(100dvh - 6rem);
-  overflow: auto;
-  margin: 0.5rem 0 0;
-  padding: 0.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
   list-style: none;
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: 0 12px 32px var(--shadow-hover);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .site-menu {
-    transition:
-      opacity 0.18s ease,
-      translate 0.18s ease,
-      display 0.18s allow-discrete,
-      overlay 0.18s allow-discrete;
-  }
-
-  @starting-style {
-    .site-menu:popover-open {
-      opacity: 0;
-      translate: 0 -0.5rem;
-    }
-  }
 }
 
 .site-menu li {
@@ -309,24 +271,28 @@ li {
 .site-menu a {
   display: flex;
   align-items: center;
-  min-block-size: 2.5rem;
-  padding: 0.4rem 0.9rem;
-  border-radius: 999px;
+  justify-content: center;
+  min-block-size: 2.25rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.625rem;
   color: var(--text);
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   font-weight: 600;
   white-space: nowrap;
   text-decoration: none;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
 }
 
 .site-menu a:hover {
+  border-color: var(--primary);
   background: var(--surface-hover);
   color: var(--primary);
 }
 
 /* Active category: color, weight and a filled pill shape */
 .site-menu a:is(:target-current, .target-current) {
+  border-color: transparent;
   background: var(--primary);
   color: var(--on-primary);
   font-weight: 700;
@@ -334,37 +300,31 @@ li {
 }
 
 /* Wide layout: the same list becomes an inline row */
-.site-header.is-wide .menu-button {
-  display: none;
-}
-
 .site-header.is-wide .site-menu {
-  position: static;
   display: flex;
   align-items: center;
   gap: 0.25rem;
   inline-size: auto;
-  max-inline-size: none;
-  block-size: auto;
-  max-block-size: none;
-  overflow: visible;
   margin: 0;
   padding: 0;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  opacity: 1;
-  translate: none;
-  transition: none;
+  list-style: none;
 }
 
-.site-header.is-wide .site-menu::backdrop {
-  display: none;
+.site-header.is-wide .site-menu a {
+  min-block-size: 2.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 0;
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+.site-header.is-wide .site-menu a:hover {
+  border-color: transparent;
 }
 
 /* Theme toggle */
 .theme-toggle {
+  grid-area: theme;
   justify-self: end;
   display: inline-flex;
   align-items: center;
@@ -418,9 +378,8 @@ li {
 }
 
 @media (pointer: coarse) {
-  .menu-button,
-  .theme-toggle,
-  .site-menu a {
+  .site-logo,
+  .theme-toggle {
     min-block-size: var(--tap-size);
     min-inline-size: var(--tap-size);
   }
@@ -428,6 +387,10 @@ li {
   .theme-toggle {
     inline-size: var(--tap-size);
     block-size: var(--tap-size);
+  }
+
+  .site-menu a {
+    min-block-size: 2.5rem;
   }
 }
 
@@ -659,9 +622,7 @@ footer nav a:hover {
 
 @media (forced-colors: active) {
   .link-card,
-  .site-menu,
   .search-box,
-  .menu-button,
   .theme-toggle,
   footer nav a {
     border: 1px solid ButtonText;

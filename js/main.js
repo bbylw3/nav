@@ -8,7 +8,8 @@ document.addEventListener("DOMContentLoaded", () => {
   initSearch();
 });
 
-// Responsive site navigation: inline links when the row fits, native popover otherwise.
+// Responsive site navigation: one inline row when it fits, a wrapped grid on small screens.
+// Every category link stays visible; nothing is hidden behind a menu button.
 function initResponsiveNav() {
   const header = document.querySelector(".site-header");
   const inner = header?.querySelector(".header-inner");
@@ -17,20 +18,22 @@ function initResponsiveNav() {
   const themeToggle = header?.querySelector(".theme-toggle");
   if (!header || !inner || !menu) return;
 
-  const supportsPopover = typeof menu.showPopover === "function";
-  const isOpen = () =>
-    supportsPopover && menu.hasAttribute("popover") && menu.matches(":popover-open");
+  // Keep anchor targets clear of the sticky header, whatever its current height.
+  const setHeaderHeight = () => {
+    document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
+  };
   let lastWidth = -1;
 
   const update = (force = false) => {
     const width = inner.clientWidth;
-    // While collapsed, only remeasure when the header width grows.
-    if (!force && !header.classList.contains("is-wide") && width <= lastWidth) return;
+    // While wrapped, only remeasure when the header width grows.
+    if (!force && !header.classList.contains("is-wide") && width <= lastWidth) {
+      setHeaderHeight();
+      return;
+    }
     lastWidth = width;
 
-    const wasOpen = isOpen();
     header.classList.add("is-measuring");
-    menu.removeAttribute("popover");
     header.classList.add("is-wide");
 
     // Fit the inline row and keep clear space between the logo, links and toggle.
@@ -44,12 +47,10 @@ function initResponsiveNav() {
     }
     header.classList.toggle("is-wide", wide);
 
-    if (!wide) {
-      menu.setAttribute("popover", "auto");
-      if (wasOpen) menu.showPopover();
-    }
-
-    requestAnimationFrame(() => header.classList.remove("is-measuring"));
+    requestAnimationFrame(() => {
+      header.classList.remove("is-measuring");
+      setHeaderHeight();
+    });
   };
 
   update(true);
@@ -60,11 +61,6 @@ function initResponsiveNav() {
   });
   observer.observe(inner);
   observer.observe(menu);
-
-  // Close the mobile menu after the user picks a category.
-  menu.addEventListener("click", (event) => {
-    if (event.target.closest("a") && isOpen()) menu.hidePopover();
-  });
 }
 
 // Hide the header while scrolling down where scroll-state queries are missing.
@@ -130,7 +126,7 @@ function initThemeToggle() {
 
 // Scrollspy: CSS scroll-target-group + :target-current mark the active link visually.
 // This script mirrors the active section on a fallback class and aria-current so
-// assistive tech gets the state, including while the mobile popover is closed.
+// assistive tech gets the state on every screen size.
 function initScrollSpy() {
   const menu = document.getElementById("site-menu");
   if (!menu) return;
